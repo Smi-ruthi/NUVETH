@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf7">
+  <title>NUVETH | Chemistry, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="#top" aria-label="NUVETH home"><span class="brand-mark">N</span><span><strong>NUVETH</strong><small>CHEMISTRY, MADE CLEAR</small></span></a></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="spark">✳</span> YOUR FRIENDLY CHEMISTRY COMPANION</p>
+        <h1>Curious about chemistry?<br><em>Let's make it clear.</em></h1>
+        <p class="intro">Get clear practical notes for five chemistry tests, with measured quantities, step-by-step tables and lab precautions.</p>
+        <div class="trust-row"><span>✓ Student-friendly explanations</span><span>✓ Safety-first guidance</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of chemistry laboratory glassware" role="img">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <svg viewBox="0 0 420 300" class="lab-art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="flask" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#d9eee2" stop-opacity=".75"/></linearGradient>
+            <linearGradient id="flaskLiquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8d9c2"/><stop offset="1" stop-color="#578d79"/></linearGradient>
+            <clipPath id="flaskInside"><path d="M72 25H116V87L158 174Q166 192 146 193H45Q25 192 33 174L72 87Z"/></clipPath>
+            <clipPath id="purpleTubeInside"><path d="M36 21H52V148Q52 157 44 157Q36 157 36 148Z"/></clipPath>
+            <clipPath id="greenTubeInside"><path d="M13 10H26V72Q26 81 19.5 81Q13 81 13 72Z"/></clipPath>
+          </defs>
+          <circle cx="210" cy="145" r="126" fill="#e9f3ec"/><circle cx="210" cy="145" r="103" fill="#f4f8f3"/>
+          <g transform="translate(42 42)"><path d="M88 12h42v12h-10v63l43 87c8 16-3 34-21 34H46c-18 0-29-18-21-34l43-87V24H58V12h30" fill="url(#flask)" stroke="#578d79" stroke-width="3" stroke-linejoin="round"/><g clip-path="url(#flaskInside)"><path d="M24 143Q65 138 105 143T170 143V205H20Z" fill="url(#flaskLiquid)" opacity=".92"/></g><path d="M72 95h74" stroke="#578d79" stroke-width="2" stroke-dasharray="4 5"/><path d="M84 35v38" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></g>
+          <g transform="translate(250 37) rotate(8)"><path d="M30 8h28v12h-6v130c0 10-16 10-16 0V20h-6z" fill="url(#flask)" stroke="#7754d2" stroke-width="3"/><g clip-path="url(#purpleTubeInside)"><path d="M34 105Q44 102 54 105V162H34Z" fill="#b9a4ef"/></g><path d="M31 48h26M31 65h26M31 82h26" stroke="#7754d2" stroke-width="2" opacity=".6"/></g>
+          <g transform="translate(294 177)"><path d="M8 0h23v9h-5v63c0 12-13 12-13 0V9H8z" fill="#fff" stroke="#578d79" stroke-width="2.5"/><g clip-path="url(#greenTubeInside)"><path d="M11 49Q19.5 46 28 49V86H11Z" fill="#b8d9c2"/></g></g>
+          <g fill="#7754d2"><circle cx="83" cy="48" r="5"/><circle cx="333" cy="83" r="4"/><circle cx="333" cy="230" r="6"/></g><g fill="#578d79"><circle cx="68" cy="226" r="4"/><circle cx="258" cy="36" r="3"/></g>
+          <g stroke="#a9cbb6" stroke-width="2" fill="none"><path d="M68 70l10-10 10 10-10 10z"/><path d="M345 125l8-8 8 8-8 8z"/><path d="M230 250l7-7 7 7-7 7z"/></g>
+        </svg>
+        <span class="art-label label-one">H₂O</span><span class="art-label label-two">NaCl</span>
+      </div>
+    </section>
+    <section class="workspace">
+      <div class="ask-panel"><div class="panel-heading"><div><p class="eyebrow">LET'S EXPLORE</p><h2>What would you like to know?</h2></div></div>
+        <label class="sr-only" for="question">Your chemistry question</label><textarea id="question" placeholder="Ask for the glucose, starch, chloride, ferric-ion or copper-ion test..."></textarea>
+        <div class="controls"><button id="micBtn" class="secondary" type="button"><span class="mic-icon">🎙</span> Speak</button><button id="askBtn" class="primary" type="button">Ask NUVETH <span>→</span></button></div>
+        <p id="voiceStatus" class="hint">Type your question or speak it. You can review the voice transcript before sending.</p>
+        <div class="prompt-examples"><span>TRY ASKING</span><button type="button" class="example" data-question="Show the chloride ion test for sodium chloride with quantities and steps.">Chloride test</button><button type="button" class="example" data-question="Show the iodine test for starch with quantities and steps.">Starch test</button><button type="button" class="example" data-question="Show the copper sulphate ammonia test with quantities and steps.">Copper test</button></div>
+      </div>
+      <aside class="topics"><div class="topic-head"><div><p class="eyebrow">PRACTICAL LIBRARY</p><h2>Explore compounds</h2></div></div><p class="topic-intro">Choose a topic to start learning.</p><div class="topic-list">{% for reaction in reactions %}<button class="topic" data-topic="{{ reaction.name }}" type="button"><span class="topic-symbol">⚗</span><span class="topic-name">{{ reaction.name }}</span><b>↗</b></button>{% endfor %}</div><div class="library-note"><span>✦</span> More verified topics can be added as the library grows.</div></aside>
+    </section>
+    <section id="answer" class="answer hidden" aria-live="polite"></section>
+    <section class="safety-strip"><span class="shield">✓</span><p><strong>Learn safely, always.</strong> NUVETH is a learning companion. Perform laboratory procedures only under your instructor's supervision and follow your institution's practical manual.</p></section>
+    <footer><span>NUVETH · STUDENT LEARNING PROTOTYPE</span><span>Clear concepts. Safer learning.</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
