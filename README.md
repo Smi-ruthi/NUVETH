@@ -1,15 +1,27 @@
 # NUVETH – Chemistry Practical Notes Assistant
 
-NUVETH is a small Flask prototype for learning five curated chemistry practical tests. It displays structured notes, quantities, a step-by-step procedure table, observations, inference, equations and precautions.
+NUVETH is an AI-powered chemistry practical learning assistant designed to help students understand laboratory experiments through structured notes and voice narration.
 
-## Five included tests
+It provides five curated chemistry practical tests with explanations, required chemicals, quantities, step-by-step procedures, observations, inferences, equations and precautions.
+
+## Five Included Experiments
+
 1. Glucose – Benedict's test for reducing sugar
-2. Starch – iodine test
-3. Sodium chloride – silver nitrate test for chloride ion
-4. Ferric chloride – potassium thiocyanate test for Fe3+
-5. Copper(II) sulphate – aqueous ammonia test for Cu2+
+2. Starch – Iodine test
+3. Sodium chloride – Silver nitrate test for chloride ion
+4. Ferric chloride – Potassium thiocyanate test for Fe3+
+5. Copper(II) sulphate – Aqueous ammonia test for Cu2+
 
-## Run locally (Windows PowerShell)
+## Key Features
+
+- Structured chemistry practical notes.
+- Step-by-step experiment procedures.
+- Voice narration using Gnani Vachana AI.
+- Tarika voice with the Timbre v3.0 model.
+- Voice input for asking questions.
+- Text-based answers and audio narration.
+
+## Run Locally (Windows PowerShell)
 
 ```powershell
 python -m venv venv
@@ -20,33 +32,24 @@ python app.py
 
 Open `http://127.0.0.1:5000` in Chrome or Edge.
 
-## Voice behaviour
-- Voice input transcribes the question into the text box; review it before submitting.
-- The answer is shown in text.
-- Automatic speech reads **only the experiment procedure steps**, not the full notes, principle, observations or precautions.
-- The **Read steps aloud** button replays the procedure.
-- Speech uses the best available English voice exposed by the browser/operating system. Voice naturalness depends on installed system voices. Chrome/Edge and a supported English voice are recommended.
+## Voice Technology
 
-## Important safety limitation
-These are educational microscale summaries, not a replacement for the current practical manual used by a school or college. Reagent concentrations and exact quantities must match the institution's approved procedure. Perform experiments only under instructor supervision, use required PPE, and follow local chemical-waste instructions. NUVETH does not generate procedures for unknown or unsupported experiments.
+NUVETH uses the Gnani Vachana AI Text-to-Speech API with the Timbre v3.0 model and Tarika voice to convert written procedure instructions into audio.
 
-## Sources used for the starter procedures
-- NCERT, *Manual of Microscale Chemistry Laboratory Kit* (Benedict's test and halide test).
-- NCERT, *Laboratory Manual Chemistry, Class XII*, Unit 11 (starch iodine test).
-- University of the Philippines Diliman, *General Chemistry I Laboratory Manual* (Fe3+ thiocyanate and Cu2+ ammonia tests).
+The API key is stored securely on the Flask server using an environment variable named `GNANI_API_KEY`. It must never be exposed in frontend JavaScript or committed to GitHub.
 
+For local development, create a `.env` file using `.env.example` and add your API key.
 
-## ElevenLabs voice setup
+For deployment, configure `GNANI_API_KEY` in the hosting platform's environment variables.
 
-NUVETH can generate procedure narration with ElevenLabs. The API key stays on the Flask server and is never sent to the browser. Create a `.env` file from `.env.example` and set:
+## Docker Setup
 
-- `ELEVENLABS_API_KEY`: your ElevenLabs API key
-- `ELEVENLABS_NARRATION_VOICE_ID`: voice ID for clear, calm instructions
-- `ELEVENLABS_CHARACTER_VOICE_ID`: voice ID for a friendly, expressive character
-- `ELEVENLABS_MODEL_ID`: defaults to `eleven_v4`
+NUVETH includes Docker configuration for running the application in a container.
 
-Choose voice IDs from the [ElevenLabs Voice Library](https://elevenlabs.io/app/voice-library). The project loads a local `.env` file automatically. For deployment, add these as Render environment variables. For deployment, add these as Render environment variables; never commit `.env` or expose the API key in JavaScript. Each generated reading uses ElevenLabs credits.
+```bash
+docker compose up --build
+```
 
-### ElevenLabs voices
+## Important Safety Limitation
 
-NUVETH uses ElevenLabs for spoken procedure steps. Add `ELEVENLABS_API_KEY` to your local `.env` file (or Render environment variables). The defaults are George (`JBFqnCBsd6RMkjVDRZzb`) for clear narration and Sarah (`EXAVITQu4vr4xnSDxMaL`) for a friendlier character voice. You can replace either voice ID with another voice available to your ElevenLabs account. The API key must never be committed to GitHub.
+These are educational microscale summaries, not a replacement for the current practical manual used by a school or college. Reagent concentrations and exact quantities must match
